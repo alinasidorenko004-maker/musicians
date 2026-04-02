@@ -6,28 +6,21 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.io.PrintWriter;
 
-@WebServlet("/MusicianServlet")
-public class RoleServlet extends HttpServlet {
+@WebServlet("/musician")
+public class MusicianServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
 
-    public RoleServlet() {
+    public MusicianServlet() {
         super();
     }
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        response.setContentType("text/html");
-        PrintWriter writer = response.getWriter();
-
-        try {
-            writer.println("<h2>Привет, это MusicianServlet</h2>");
-        } finally {
-            writer.close();
-        }
+        request.getRequestDispatcher("/views/musician.jsp")
+               .forward(request, response);
     }
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)

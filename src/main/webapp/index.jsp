@@ -25,10 +25,10 @@
 
 <ul class="list-group list-group-flush">
 <li class="list-group-item list-group-item-primary">
-    <a href="MusicianServlet">Музыканты</a>
+    <a href="musician">Музыканты</a>
 </li>
 <li class="list-group-item list-group-item-info">
-    <a href="AlbumServlet">Альбомы</a>
+    <a href="album">Альбомы</a>
 </li>
 </ul>
 
