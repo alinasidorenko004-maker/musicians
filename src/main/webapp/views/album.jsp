@@ -1,12 +1,12 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 pageEncoding="UTF-8"%>
+<%@ page import="java.util.List"%>
 <%@ page import="domain.Album"%>
+<%@ page import="dao.AlbumDbDAO"%>
 
 <%
-Album a1 = new Album(1L, "Album One", "2020", 10, 1L);
-Album a2 = new Album(2L, "Album Two", "2022", 8, 2L);
-
-Album[] albums = new Album[]{a1, a2};
+AlbumDbDAO dao = new AlbumDbDAO();
+List<Album> albums = dao.findAll();
 %>
 
 <!DOCTYPE html>

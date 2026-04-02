@@ -1,12 +1,12 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 pageEncoding="UTF-8"%>
+<%@ page import="java.util.List"%>
 <%@ page import="domain.Musician"%>
+<%@ page import="dao.MusicianDbDAO"%>
 
 <%
-Musician m1 = new Musician(1L, "Иван Иванов", "DJ Ivan", "1990", "Россия");
-Musician m2 = new Musician(2L, "Петр Петров", "MC Petr", "1985", "США");
-
-Musician[] musicians = new Musician[]{m1, m2};
+MusicianDbDAO dao = new MusicianDbDAO();
+List<Musician> musicians = dao.findAll();
 %>
 
 <!DOCTYPE html>
