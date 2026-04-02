@@ -7,6 +7,7 @@ pageEncoding="UTF-8"%>
 <%
 MusicianDbDAO dao = new MusicianDbDAO();
 List<Musician> musicians = dao.findAll();
+Musician edit = (Musician) request.getAttribute("editMusician");
 %>
 
 <!DOCTYPE html>
@@ -35,6 +36,8 @@ List<Musician> musicians = dao.findAll();
 <th>Псевдоним</th>
 <th>Дата рождения</th>
 <th>Страна</th>
+<th>Редактировать</th>
+<th>Удалить</th>
 </thead>
 
 <tbody>
@@ -47,6 +50,14 @@ for (Musician m : musicians) {
 <td><%= m.getStageName() %></td>
 <td><%= m.getBirthDate() %></td>
 <td><%= m.getCountry() %></td>
+
+<td>
+<a href="musician?editId=<%= m.getId() %>" class="btn btn-warning">Редактировать</a>
+</td>
+
+<td>
+<a href="musician?deleteId=<%= m.getId() %>" class="btn btn-danger">Удалить</a>
+</td>
 </tr>
 <%
 }
@@ -57,15 +68,28 @@ for (Musician m : musicians) {
 </div>
 
 <div class="col-4 border px-4">
-<h3>Новый музыкант</h3>
+<h3><%= edit != null ? "Редактировать" : "Новый музыкант" %></h3>
 
 <form method="POST">
-<input type="text" name="fullName" placeholder="ФИО" class="form-control"><br>
-<input type="text" name="stageName" placeholder="Псевдоним" class="form-control"><br>
-<input type="text" name="birthDate" placeholder="Дата рождения" class="form-control"><br>
-<input type="text" name="country" placeholder="Страна" class="form-control"><br>
 
-<button type="submit" class="btn btn-primary">Добавить</button>
+<input type="hidden" name="id" value="<%= edit != null ? edit.getId() : "" %>">
+
+<input type="text" name="fullName" class="form-control"
+value="<%= edit != null ? edit.getFullName() : "" %>" placeholder="ФИО"><br>
+
+<input type="text" name="stageName" class="form-control"
+value="<%= edit != null ? edit.getStageName() : "" %>" placeholder="Псевдоним"><br>
+
+<input type="text" name="birthDate" class="form-control"
+value="<%= edit != null ? edit.getBirthDate() : "" %>" placeholder="Дата рождения"><br>
+
+<input type="text" name="country" class="form-control"
+value="<%= edit != null ? edit.getCountry() : "" %>" placeholder="Страна"><br>
+
+<button type="submit" class="btn btn-primary">
+<%= edit != null ? "Обновить" : "Добавить" %>
+</button>
+
 </form>
 
 </div>

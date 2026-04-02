@@ -10,6 +10,8 @@ public class AlbumDbDAO implements RepositoryDAO<Album> {
 
     private static final String SELECT_ALL = "SELECT * FROM albums";
     private static final String INSERT = "INSERT INTO albums(title, releaseyear, trackcount, musician_id) VALUES(?,?,?,?)";
+    private static final String DELETE = "DELETE FROM albums WHERE id=?";
+    private static final String UPDATE = "UPDATE albums SET title=?, releaseyear=?, trackcount=? WHERE id=?";
 
     private ConnectionBuilder builder = new DbConnectionBuilder();
 
@@ -32,10 +34,28 @@ public class AlbumDbDAO implements RepositoryDAO<Album> {
     }
 
     @Override
-    public void update(Album obj) {}
+    public void update(Album a) throws Exception {
+        try (Connection con = builder.getConnection();
+             PreparedStatement ps = con.prepareStatement(UPDATE)) {
+
+            ps.setString(1, a.getTitle());
+            ps.setString(2, a.getReleaseYear());
+            ps.setInt(3, a.getTrackCount());
+            ps.setLong(4, a.getId());
+
+            ps.executeUpdate();
+        }
+    }
 
     @Override
-    public void delete(Long id) {}
+    public void delete(Long id) throws Exception {
+        try (Connection con = builder.getConnection();
+             PreparedStatement ps = con.prepareStatement(DELETE)) {
+
+            ps.setLong(1, id);
+            ps.executeUpdate();
+        }
+    }
 
     @Override
     public Album findById(Long id) { return null; }

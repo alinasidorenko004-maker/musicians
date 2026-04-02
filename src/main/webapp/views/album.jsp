@@ -7,6 +7,7 @@ pageEncoding="UTF-8"%>
 <%
 AlbumDbDAO dao = new AlbumDbDAO();
 List<Album> albums = dao.findAll();
+Album edit = (Album) request.getAttribute("editAlbum");
 %>
 
 <!DOCTYPE html>
@@ -34,6 +35,8 @@ List<Album> albums = dao.findAll();
 <th>Название</th>
 <th>Год</th>
 <th>Количество треков</th>
+<th>Редактировать</th>
+<th>Удалить</th>
 </thead>
 
 <tbody>
@@ -45,6 +48,14 @@ for (Album a : albums) {
 <td><%= a.getTitle() %></td>
 <td><%= a.getReleaseYear() %></td>
 <td><%= a.getTrackCount() %></td>
+
+<td>
+<a href="album?editId=<%= a.getId() %>" class="btn btn-warning">Редактировать</a>
+</td>
+
+<td>
+<a href="album?deleteId=<%= a.getId() %>" class="btn btn-danger">Удалить</a>
+</td>
 </tr>
 <%
 }
@@ -55,14 +66,25 @@ for (Album a : albums) {
 </div>
 
 <div class="col-4 border px-4">
-<h3>Новый альбом</h3>
+<h3><%= edit != null ? "Редактировать" : "Новый альбом" %></h3>
 
 <form method="POST">
-<input type="text" name="title" placeholder="Название" class="form-control"><br>
-<input type="text" name="year" placeholder="Год" class="form-control"><br>
-<input type="text" name="tracks" placeholder="Количество треков" class="form-control"><br>
 
-<button type="submit" class="btn btn-primary">Добавить</button>
+<input type="hidden" name="id" value="<%= edit != null ? edit.getId() : "" %>">
+
+<input type="text" name="title" class="form-control"
+value="<%= edit != null ? edit.getTitle() : "" %>" placeholder="Название"><br>
+
+<input type="text" name="year" class="form-control"
+value="<%= edit != null ? edit.getReleaseYear() : "" %>" placeholder="Год"><br>
+
+<input type="text" name="tracks" class="form-control"
+value="<%= edit != null ? edit.getTrackCount() : "" %>" placeholder="Количество треков"><br>
+
+<button type="submit" class="btn btn-primary">
+<%= edit != null ? "Обновить" : "Добавить" %>
+</button>
+
 </form>
 
 </div>

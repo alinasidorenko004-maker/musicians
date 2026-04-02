@@ -10,6 +10,8 @@ public class MusicianDbDAO implements RepositoryDAO<Musician> {
 
     private static final String SELECT_ALL = "SELECT * FROM musicians";
     private static final String INSERT = "INSERT INTO musicians(fullname, stagename, birthdate, country) VALUES(?,?,?,?)";
+    private static final String DELETE = "DELETE FROM musicians WHERE id=?";
+    private static final String UPDATE = "UPDATE musicians SET fullname=?, stagename=?, birthdate=?, country=? WHERE id=?";
 
     private ConnectionBuilder builder = new DbConnectionBuilder();
 
@@ -32,10 +34,29 @@ public class MusicianDbDAO implements RepositoryDAO<Musician> {
     }
 
     @Override
-    public void update(Musician obj) {}
+    public void update(Musician m) throws Exception {
+        try (Connection con = builder.getConnection();
+             PreparedStatement ps = con.prepareStatement(UPDATE)) {
+
+            ps.setString(1, m.getFullName());
+            ps.setString(2, m.getStageName());
+            ps.setString(3, m.getBirthDate());
+            ps.setString(4, m.getCountry());
+            ps.setLong(5, m.getId());
+
+            ps.executeUpdate();
+        }
+    }
 
     @Override
-    public void delete(Long id) {}
+    public void delete(Long id) throws Exception {
+        try (Connection con = builder.getConnection();
+             PreparedStatement ps = con.prepareStatement(DELETE)) {
+
+            ps.setLong(1, id);
+            ps.executeUpdate();
+        }
+    }
 
     @Override
     public Musician findById(Long id) { return null; }
